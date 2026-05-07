@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang=en>
+	<head>
+		<meta charset="UTF-8">
+		<title>Rust Counter</title>
+		<link rel="stylesheet" href="/styles.css">
+	</head>
+	<body>
+		<h1 id="count">0</h1>
+		<button id="dec">-</button>
+		<button id="inc">+</button>
+		<button id="rst">Reset</button>
+
+		<script type="module">
+			import init, {Counter} from '/pkg/wasm.js';
+			await init();
+
+			const counter = new Counter();
+			
+			function update() {
+				document.getElementById('count').textContent = counter.get();
+			}
+			
+			document.getElementById('inc').onclick = () => {
+				counter.increment();
+				update();
+			};
+
+			document.getElementById('dec').onclick = () => {
+				counter.decrement();
+				update();
+			};
+
+			document.getElementById('rst').onclick = () => {
+				counter.reset();
+				update();
+			}
+			
+		</script>
+	</body>
+</html>
