@@ -4,6 +4,8 @@ A simple counter app built with Rust, WebAssembly, and Actix-web.
 
 The counter logic is written in Rust and compiled to WebAssembly. The UI is plain HTML and CSS. The server is built with Actix-web.
 
+https://github.com/user-attachments/assets/cbd83912-ab14-4681-abe0-0e28629fc7f1
+
 ---
 
 ## How it works
